@@ -1,0 +1,78 @@
+// Adda Romping Corner service worker: play offline, keep voices on the phone, daily reward reminder.
+const CORE = "adda-core-a914b720f3", VOICE = "adda-voice-v1", CDN = "adda-cdn-v1", STATE = "adda-state";
+const CORE_FILES = ["/", "/index.html", "/manifest.webmanifest", "/icon-192.png", "/icon-512.png", "/favicon-32.png", "/icon.svg", "/apple-touch-icon.png", "/privacy.html", "/terms.html"];
+const CDN_FILES = ["https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js", "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js", "https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat:wght@600;700&family=DM+Mono:wght@400;500&family=Rethink+Sans:wght@400;600;700;800&display=swap"];
+const VOICE_FILES = ["/voice/c1_bad.mp3", "/voice/c1_bad2.mp3", "/voice/c1_happy1.mp3", "/voice/c1_happy2.mp3", "/voice/c1_happy3.mp3", "/voice/c1_ok.mp3", "/voice/c1_ok2.mp3", "/voice/c1_order0.mp3", "/voice/c1_order1.mp3", "/voice/c1_order2.mp3", "/voice/c1_order3.mp3", "/voice/c1_order4.mp3", "/voice/c1_walk.mp3", "/voice/c1_walk2.mp3", "/voice/c2_bad.mp3", "/voice/c2_bad2.mp3", "/voice/c2_happy1.mp3", "/voice/c2_happy2.mp3", "/voice/c2_happy3.mp3", "/voice/c2_ok.mp3", "/voice/c2_ok2.mp3", "/voice/c2_order1.mp3", "/voice/c2_order2.mp3", "/voice/c2_order3.mp3", "/voice/c2_order4.mp3", "/voice/c2_walk.mp3", "/voice/c2_walk2.mp3", "/voice/c3_bad.mp3", "/voice/c3_bad2.mp3", "/voice/c3_happy1.mp3", "/voice/c3_happy2.mp3", "/voice/c3_happy3.mp3", "/voice/c3_ok.mp3", "/voice/c3_ok2.mp3", "/voice/c3_order1.mp3", "/voice/c3_order2.mp3", "/voice/c3_order3.mp3", "/voice/c3_order4.mp3", "/voice/c3_walk.mp3", "/voice/c3_walk2.mp3", "/voice/c4_bad.mp3", "/voice/c4_bad2.mp3", "/voice/c4_happy1.mp3", "/voice/c4_happy2.mp3", "/voice/c4_happy3.mp3", "/voice/c4_ok.mp3", "/voice/c4_ok2.mp3", "/voice/c4_order1.mp3", "/voice/c4_order2.mp3", "/voice/c4_order3.mp3", "/voice/c4_order4.mp3", "/voice/c4_walk.mp3", "/voice/c4_walk2.mp3", "/voice/challenge.mp3", "/voice/deepavali.mp3", "/voice/kedai_close.mp3", "/voice/kedai_open.mp3", "/voice/krismas.mp3", "/voice/pay_card.mp3", "/voice/pay_cash.mp3", "/voice/pay_qr.mp3", "/voice/pay_scan.mp3", "/voice/reg_abu_bad.mp3", "/voice/reg_abu_good.mp3", "/voice/reg_abu_hi.mp3", "/voice/reg_azman_bad.mp3", "/voice/reg_azman_good.mp3", "/voice/reg_azman_hi.mp3", "/voice/reg_farah_bad.mp3", "/voice/reg_farah_good.mp3", "/voice/reg_farah_hi.mp3", "/voice/reg_james_bad.mp3", "/voice/reg_james_good.mp3", "/voice/reg_james_hi.mp3", "/voice/reg_meiling_bad.mp3", "/voice/reg_meiling_good.mp3", "/voice/reg_meiling_hi.mp3", "/voice/reg_raju_bad.mp3", "/voice/reg_raju_good.mp3", "/voice/reg_raju_hi.mp3", "/voice/reg_wei_bad.mp3", "/voice/reg_wei_good.mp3", "/voice/reg_wei_hi.mp3", "/voice/reg_yati_bad.mp3", "/voice/reg_yati_good.mp3", "/voice/reg_yati_hi.mp3", "/voice/reviewer_bad.mp3", "/voice/reviewer_good.mp3", "/voice/reviewer_hello.mp3", "/voice/rider_arrive1.mp3", "/voice/rider_arrive2.mp3", "/voice/rider_arrive3.mp3", "/voice/rider_arrive4.mp3", "/voice/rider_cancel.mp3", "/voice/rider_cancel2.mp3", "/voice/rider_happy1.mp3", "/voice/rider_happy2.mp3", "/voice/rider_happy3.mp3", "/voice/riv_ahhock_lose.mp3", "/voice/riv_ahhock_take.mp3", "/voice/riv_ahhock_win.mp3", "/voice/riv_danial_lose.mp3", "/voice/riv_danial_take.mp3", "/voice/riv_danial_win.mp3", "/voice/riv_makjah_lose.mp3", "/voice/riv_makjah_take.mp3", "/voice/riv_makjah_win.mp3", "/voice/riv_raju_lose.mp3", "/voice/riv_raju_take.mp3", "/voice/riv_raju_win.mp3", "/voice/soundbox.mp3", "/voice/staff_amir.mp3", "/voice/staff_muthu.mp3", "/voice/staff_ros.mp3", "/voice/staff_zul.mp3", "/voice/tahunbaru.mp3", "/voice/vip_datuk_happy.mp3", "/voice/vip_datuk_hello.mp3", "/voice/vip_datuk_sad.mp3", "/voice/vip_menteri_happy.mp3", "/voice/vip_menteri_hello.mp3", "/voice/vip_menteri_sad.mp3", "/voice/vip_sultan_happy.mp3", "/voice/vip_sultan_hello.mp3", "/voice/vip_sultan_sad.mp3"];
+
+self.addEventListener("install", e => {
+  e.waitUntil((async () => {
+    const c = await caches.open(CORE); await c.addAll(CORE_FILES);
+    const d = await caches.open(CDN);
+    await Promise.all(CDN_FILES.map(async u => { try { if (!(await d.match(u))) { const r = await fetch(u, { mode: "cors" }); if (r.ok) await d.put(u, r); } } catch (err) {} }));
+    await self.skipWaiting();
+  })());
+});
+self.addEventListener("activate", e => {
+  e.waitUntil((async () => {
+    for (const k of await caches.keys()) if (k.startsWith("adda-core-") && k !== CORE) await caches.delete(k);
+    await self.clients.claim();
+  })());
+});
+// the page asks for the voice clips once it is idle, so the first load stays fast
+self.addEventListener("message", e => {
+  if (e.data === "warm-voice") e.waitUntil((async () => {
+    const c = await caches.open(VOICE);
+    for (const u of VOICE_FILES) { try { if (!(await c.match(u))) { const r = await fetch(u); if (r.ok) await c.put(u, r); } } catch (err) { return; } }
+  })());
+});
+
+async function fromCache(cacheName, req, opts) {
+  const c = await caches.open(cacheName), hit = await c.match(req, opts);
+  if (hit) return hit;
+  const r = await fetch(req); if (r && (r.ok || r.type === "opaque")) c.put(req, r.clone()); return r;
+}
+// audio elements may ask for a byte range; answer it from the cached file
+async function ranged(req, res) {
+  const range = req.headers.get("range"); if (!range || res.status !== 200) return res;
+  const buf = await res.arrayBuffer(), m = /bytes=(\d*)-(\d*)/.exec(range); if (!m) return res;
+  const start = m[1] ? +m[1] : 0, end = m[2] ? Math.min(+m[2], buf.byteLength - 1) : buf.byteLength - 1;
+  return new Response(buf.slice(start, end + 1), { status: 206, headers: { "Content-Type": res.headers.get("Content-Type") || "audio/mpeg", "Content-Range": `bytes ${start}-${end}/${buf.byteLength}`, "Content-Length": String(end - start + 1), "Accept-Ranges": "bytes" } });
+}
+self.addEventListener("fetch", e => {
+  const req = e.request; if (req.method !== "GET") return;
+  const url = new URL(req.url);
+  if (/supabase\.co$/.test(url.hostname) || url.pathname.startsWith("/.netlify")) return; // saves, ranking, stats: always live
+  if (req.mode === "navigate" || (url.origin === location.origin && (url.pathname === "/" || url.pathname === "/index.html"))) {
+    e.respondWith((async () => {
+      try { const r = await fetch(req); if (r.ok) { const c = await caches.open(CORE); c.put("/index.html", r.clone()); } return r; }
+      catch (err) { const c = await caches.open(CORE); return (await c.match(url.pathname === "/" ? "/index.html" : req)) || (await c.match("/index.html")) || Response.error(); }
+    })());
+    return;
+  }
+  if (url.origin === location.origin && url.pathname.startsWith("/voice/")) {
+    e.respondWith((async () => { try { const r = await fromCache(VOICE, url.pathname); return ranged(req, r); } catch (err) { return Response.error(); } })());
+    return;
+  }
+  if (/^(cdn\.jsdelivr\.net|fonts\.googleapis\.com|fonts\.gstatic\.com)$/.test(url.hostname)) {
+    e.respondWith(fromCache(CDN, req).catch(() => Response.error()));
+    return;
+  }
+  if (url.origin === location.origin) e.respondWith(fromCache(CORE, req, { ignoreSearch: true }).catch(() => Response.error()));
+});
+
+// ---- daily reward reminder (Chrome on Android, installed app) ----
+const dayKey = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+async function readState() { try { const c = await caches.open(STATE), r = await c.match("/__adda_state.json"); return r ? await r.json() : {}; } catch (err) { return {}; } }
+async function remind() {
+  const st = await readState(), today = dayKey();
+  if (!st.remind || st.lastBox === today || st.notified === today || new Date().getHours() < 9) return;
+  const en = st.lang === "en";
+  await self.registration.showNotification(en ? "Your daily reward is ready 🎁" : "Hadiah harian dah sedia 🎁", {
+    body: en ? "Open the kedai and claim today's box." : "Buka kedai dan tuntut kotak hari ni.", icon: "/icon-192.png", badge: "/icon-192.png", tag: "adda-daily", data: { url: "/" } });
+  st.notified = today; const c = await caches.open(STATE); await c.put("/__adda_state.json", new Response(JSON.stringify(st), { headers: { "Content-Type": "application/json" } }));
+}
+self.addEventListener("periodicsync", e => { if (e.tag === "adda-daily") e.waitUntil(remind()); });
+self.addEventListener("notificationclick", e => {
+  e.notification.close();
+  e.waitUntil((async () => { const all = await self.clients.matchAll({ type: "window", includeUncontrolled: true }); for (const c of all) if ("focus" in c) return c.focus(); return self.clients.openWindow("/"); })());
+});

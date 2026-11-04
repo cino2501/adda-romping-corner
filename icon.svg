@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="70%"><stop offset="0" stop-color="#2f8a63"/><stop offset="1" stop-color="#16533a"/></radialGradient>
+    <linearGradient id="wok" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4a48"/><stop offset="1" stop-color="#1a1a19"/></linearGradient>
+    <linearGradient id="flame" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffcf3f"/><stop offset=".6" stop-color="#ff7a1a"/><stop offset="1" stop-color="#e8402a"/></linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <rect x="18" y="18" width="476" height="476" rx="96" fill="none" stroke="#f0b323" stroke-width="12"/>
+  <!-- sun rays -->
+  <g fill="#ffffff" opacity=".07">
+    <path d="M256 210 L180 40 L232 36Z"/><path d="M256 210 L280 36 L332 40Z"/><path d="M256 210 L100 90 L140 62Z"/><path d="M256 210 L372 62 L412 90Z"/>
+  </g>
+  <!-- steam -->
+  <g fill="none" stroke="#ffffff" stroke-width="11" stroke-linecap="round" opacity=".85">
+    <path d="M190 120 q-18 -22 0 -44 q18 -22 0 -44"/><path d="M256 104 q-18 -22 0 -44 q18 -22 0 -44" opacity=".7"/><path d="M322 120 q-18 -22 0 -44 q18 -22 0 -44"/>
+  </g>
+  <!-- food tossing -->
+  <g stroke-linecap="round" fill="none">
+    <path d="M168 210 q30 -40 60 0 t60 0 t60 0" stroke="#f2d25a" stroke-width="16"/>
+    <path d="M190 182 q28 -34 56 0 t56 0" stroke="#e9c043" stroke-width="13"/>
+  </g>
+  <path d="M300 150 q30 -22 52 4 q-12 18 -36 18z" fill="#f08a4b"/>
+  <circle cx="200" cy="150" r="15" fill="#5ca83c"/>
+  <path d="M236 132 l30 -12" stroke="#d6402c" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="352" cy="200" r="12" fill="#ffffff"/><circle cx="352" cy="200" r="6" fill="#f2b51c"/>
+  <!-- wok -->
+  <path d="M110 232 H402 Q392 330 256 336 Q120 330 110 232Z" fill="url(#wok)"/>
+  <rect x="104" y="222" width="304" height="18" rx="9" fill="#5d5c58"/>
+  <rect x="396" y="222" width="86" height="18" rx="9" fill="#8a5a2b"/>
+  <!-- flames -->
+  <g fill="url(#flame)">
+    <path d="M176 372 q-14 -26 4 -46 q2 20 16 22 q-2 -20 14 -30 q10 26 -6 54z"/>
+    <path d="M236 378 q-16 -30 6 -54 q2 24 18 26 q-2 -24 16 -36 q12 30 -6 64z"/>
+    <path d="M300 372 q-14 -26 4 -46 q2 20 16 22 q-2 -20 14 -30 q10 26 -6 54z"/>
+  </g>
+  <!-- ribbon -->
+  <path d="M60 392 L88 372 L88 448 L60 428 Z" fill="#8e1f16"/>
+  <path d="M452 392 L424 372 L424 448 L452 428 Z" fill="#8e1f16"/>
+  <rect x="80" y="364" width="352" height="86" rx="14" fill="#d2362a"/>
+  <rect x="80" y="364" width="352" height="86" rx="14" fill="none" stroke="#f0b323" stroke-width="5"/>
+  <text x="256" y="425" text-anchor="middle" font-family="DejaVu Serif" font-weight="bold" font-size="60" letter-spacing="6" fill="#ffffff">ADDA</text>
+</svg>
