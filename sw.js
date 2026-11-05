@@ -22,7 +22,7 @@ self.addEventListener("activate", e => {
 self.addEventListener("message", e => {
   if (e.data === "warm-voice") e.waitUntil((async () => {
     const c = await caches.open(VOICE);
-    for (const u of VOICE_FILES) { try { if (!(await c.match(u))) { const r = await fetch(u); if (r.ok) await c.put(u, r); } } catch (err) { return; } }
+    for (const u of VOICE_FILES) { try { if (!(await c.match(u))) { const r = await fetch(u); if (r.status === 404) return; if (r.ok) await c.put(u, r); } } catch (err) { return; } }
   })());
 });
 
