@@ -67,7 +67,7 @@ async function remind() {
   const st = await readState(), today = dayKey();
   if (!st.remind || st.lastBox === today || st.notified === today || new Date().getHours() < 9) return;
   const en = st.lang === "en";
-  await self.registration.showNotification(en ? "Your daily reward is ready 🎁" : "Hadiah harian dah sedia 🎁", {
+  await self.registration.showNotification(en ? "Your daily reward is ready" : "Hadiah harian dah sedia", {
     body: en ? "Open the kedai and claim today's box." : "Buka kedai dan tuntut kotak hari ni.", icon: "/icon-192.png", badge: "/icon-192.png", tag: "adda-daily", data: { url: "/" } });
   st.notified = today; const c = await caches.open(STATE); await c.put("/__adda_state.json", new Response(JSON.stringify(st), { headers: { "Content-Type": "application/json" } }));
 }
