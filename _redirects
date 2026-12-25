@@ -1,2 +1,12 @@
 /privacy   /privacy.html   200
 /terms     /terms.html     200
+
+# Short links for posts. /tt/3 is recorded as "tiktok-3", so posts can be compared.
+/tt        /?dari=tiktok            302
+/tt/:n     /?dari=tiktok-:n         302
+/fb        /?dari=facebook          302
+/fb/:n     /?dari=facebook-:n       302
+/ig        /?dari=instagram         302
+/ig/:n     /?dari=instagram-:n      302
+/wa        /?dari=whatsapp          302
+/wa/:n     /?dari=whatsapp-:n       302
