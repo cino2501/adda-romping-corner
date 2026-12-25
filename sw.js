@@ -1,8 +1,10 @@
 // Adda Romping Corner service worker: play offline, keep voices on the phone, daily reward reminder.
-const CORE = "adda-core-v2.6", VOICE = "adda-voice-v1", CDN = "adda-cdn-v1", STATE = "adda-state";
+const CORE = "adda-core-v2.6", VOICE = "adda-voice-v1", CDN = "adda-cdn-v1", ART = "adda-art-1", STATE = "adda-state";
 const CORE_FILES = ["/", "/index.html", "/manifest.webmanifest", "/icon-192.png", "/icon-512.png", "/favicon-32.png", "/icon.svg", "/apple-touch-icon.png", "/privacy.html", "/terms.html"];
 const CDN_FILES = ["https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js", "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js", "https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat:wght@600;700&family=DM+Mono:wght@400;500&family=Rethink+Sans:wght@400;600;700;800&display=swap"];
 const VOICE_FILES = ["/voice/c1_bad.mp3", "/voice/c1_bad2.mp3", "/voice/c1_happy1.mp3", "/voice/c1_happy2.mp3", "/voice/c1_happy3.mp3", "/voice/c1_ok.mp3", "/voice/c1_ok2.mp3", "/voice/c1_order0.mp3", "/voice/c1_order1.mp3", "/voice/c1_order2.mp3", "/voice/c1_order3.mp3", "/voice/c1_order4.mp3", "/voice/c1_walk.mp3", "/voice/c1_walk2.mp3", "/voice/c2_bad.mp3", "/voice/c2_bad2.mp3", "/voice/c2_happy1.mp3", "/voice/c2_happy2.mp3", "/voice/c2_happy3.mp3", "/voice/c2_ok.mp3", "/voice/c2_ok2.mp3", "/voice/c2_order1.mp3", "/voice/c2_order2.mp3", "/voice/c2_order3.mp3", "/voice/c2_order4.mp3", "/voice/c2_walk.mp3", "/voice/c2_walk2.mp3", "/voice/c3_bad.mp3", "/voice/c3_bad2.mp3", "/voice/c3_happy1.mp3", "/voice/c3_happy2.mp3", "/voice/c3_happy3.mp3", "/voice/c3_ok.mp3", "/voice/c3_ok2.mp3", "/voice/c3_order1.mp3", "/voice/c3_order2.mp3", "/voice/c3_order3.mp3", "/voice/c3_order4.mp3", "/voice/c3_walk.mp3", "/voice/c3_walk2.mp3", "/voice/c4_bad.mp3", "/voice/c4_bad2.mp3", "/voice/c4_happy1.mp3", "/voice/c4_happy2.mp3", "/voice/c4_happy3.mp3", "/voice/c4_ok.mp3", "/voice/c4_ok2.mp3", "/voice/c4_order1.mp3", "/voice/c4_order2.mp3", "/voice/c4_order3.mp3", "/voice/c4_order4.mp3", "/voice/c4_walk.mp3", "/voice/c4_walk2.mp3", "/voice/challenge.mp3", "/voice/deepavali.mp3", "/voice/kedai_close.mp3", "/voice/kedai_open.mp3", "/voice/krismas.mp3", "/voice/pay_card.mp3", "/voice/pay_cash.mp3", "/voice/pay_qr.mp3", "/voice/pay_scan.mp3", "/voice/reg_abu_bad.mp3", "/voice/reg_abu_good.mp3", "/voice/reg_abu_hi.mp3", "/voice/reg_azman_bad.mp3", "/voice/reg_azman_good.mp3", "/voice/reg_azman_hi.mp3", "/voice/reg_farah_bad.mp3", "/voice/reg_farah_good.mp3", "/voice/reg_farah_hi.mp3", "/voice/reg_james_bad.mp3", "/voice/reg_james_good.mp3", "/voice/reg_james_hi.mp3", "/voice/reg_meiling_bad.mp3", "/voice/reg_meiling_good.mp3", "/voice/reg_meiling_hi.mp3", "/voice/reg_raju_bad.mp3", "/voice/reg_raju_good.mp3", "/voice/reg_raju_hi.mp3", "/voice/reg_wei_bad.mp3", "/voice/reg_wei_good.mp3", "/voice/reg_wei_hi.mp3", "/voice/reg_yati_bad.mp3", "/voice/reg_yati_good.mp3", "/voice/reg_yati_hi.mp3", "/voice/reviewer_bad.mp3", "/voice/reviewer_good.mp3", "/voice/reviewer_hello.mp3", "/voice/rider_arrive1.mp3", "/voice/rider_arrive2.mp3", "/voice/rider_arrive3.mp3", "/voice/rider_arrive4.mp3", "/voice/rider_cancel.mp3", "/voice/rider_cancel2.mp3", "/voice/rider_happy1.mp3", "/voice/rider_happy2.mp3", "/voice/rider_happy3.mp3", "/voice/riv_ahhock_lose.mp3", "/voice/riv_ahhock_take.mp3", "/voice/riv_ahhock_win.mp3", "/voice/riv_danial_lose.mp3", "/voice/riv_danial_take.mp3", "/voice/riv_danial_win.mp3", "/voice/riv_makjah_lose.mp3", "/voice/riv_makjah_take.mp3", "/voice/riv_makjah_win.mp3", "/voice/riv_raju_lose.mp3", "/voice/riv_raju_take.mp3", "/voice/riv_raju_win.mp3", "/voice/soundbox.mp3", "/voice/staff_amir.mp3", "/voice/staff_muthu.mp3", "/voice/staff_ros.mp3", "/voice/staff_zul.mp3", "/voice/tahunbaru.mp3", "/voice/vip_datuk_happy.mp3", "/voice/vip_datuk_hello.mp3", "/voice/vip_datuk_sad.mp3", "/voice/vip_menteri_happy.mp3", "/voice/vip_menteri_hello.mp3", "/voice/vip_menteri_sad.mp3", "/voice/vip_sultan_happy.mp3", "/voice/vip_sultan_hello.mp3", "/voice/vip_sultan_sad.mp3"];
+// Cooking pictures. The folder number goes up when the pictures change, so old ones never mix with new ones.
+const ART_FILES = ["/art/1/bahan.webp", "/art/1/bara.webp", "/art/1/daging.webp", "/art/1/doh-bola.webp", "/art/1/doh.webp", "/art/1/goreng-banana.webp", "/art/1/goreng-bilis.webp", "/art/1/goreng-chicken.webp", "/art/1/goreng-fillet.webp", "/art/1/goreng-murukku.webp", "/art/1/goreng-sotong.webp", "/art/1/kuali.webp", "/art/1/lidah.webp", "/art/1/lipat.webp", "/art/1/marmar.webp", "/art/1/meja.webp", "/art/1/minyak-naik.webp", "/art/1/minyak.webp", "/art/1/murtabak.webp", "/art/1/panas.webp", "/art/1/pelat.webp", "/art/1/rendang.webp", "/art/1/roti.webp", "/art/1/sambal-isi.webp", "/art/1/sambal.webp", "/art/1/satay.webp", "/art/1/serai.webp", "/art/1/serok.webp", "/art/1/sudip.webp", "/art/1/tangan.webp", "/art/1/tepuk.webp", "/art/1/zink.webp"];
 
 self.addEventListener("install", e => {
   e.waitUntil((async () => {
@@ -14,13 +16,15 @@ self.addEventListener("install", e => {
 });
 self.addEventListener("activate", e => {
   e.waitUntil((async () => {
-    for (const k of await caches.keys()) if (k.startsWith("adda-core-") && k !== CORE) await caches.delete(k);
+    for (const k of await caches.keys()) if ((k.startsWith("adda-core-") && k !== CORE) || (k.startsWith("adda-art-") && k !== ART)) await caches.delete(k);
     await self.clients.claim();
   })());
 });
-// the page asks for the voice clips once it is idle, so the first load stays fast
+// the page asks for the pictures and voice clips once it is idle, so the first load stays fast
 self.addEventListener("message", e => {
   if (e.data === "warm-voice") e.waitUntil((async () => {
+    const p = await caches.open(ART);
+    for (const u of ART_FILES) { try { if (!(await p.match(u))) { const r = await fetch(u); if (r.ok) await p.put(u, r); } } catch (err) { break; } }
     const c = await caches.open(VOICE);
     for (const u of VOICE_FILES) { try { if (!(await c.match(u))) { const r = await fetch(u); if (r.status === 404) return; if (r.ok) await c.put(u, r); } } catch (err) { return; } }
   })());
@@ -51,6 +55,10 @@ self.addEventListener("fetch", e => {
   }
   if (url.origin === location.origin && url.pathname.startsWith("/voice/")) {
     e.respondWith((async () => { try { const r = await fromCache(VOICE, url.pathname); return ranged(req, r); } catch (err) { return Response.error(); } })());
+    return;
+  }
+  if (url.origin === location.origin && url.pathname.startsWith("/art/")) {
+    e.respondWith(fromCache(ART, url.pathname).catch(() => Response.error()));
     return;
   }
   if (/^(cdn\.jsdelivr\.net|fonts\.googleapis\.com|fonts\.gstatic\.com)$/.test(url.hostname)) {
