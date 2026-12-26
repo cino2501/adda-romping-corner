@@ -4,7 +4,7 @@ A free 3D Malaysian restaurant cooking game that runs in the browser, built for 
 
 Works upright or sideways, with a one-tap rotate button. Players run Adda Romping Corner as chef and owner: take dine-in and food-delivery orders, cook Malay, Chinese and Indian dishes through cooking mini-games, and serve them the way a real Malaysian kedai makan would.
 
-- **Modes:** normal days (with VVIP guests, regulars and special days), practice, Cooking Battle against a rival chef, and endless
+- **Modes:** normal days (with VVIP guests, regulars and special days), practice, Cooking Battle against a rival chef, and a daily challenge with the same menu for every player
 - **Continue a shift:** a normal day is kept on the device every few seconds, so a call or a closed browser does not lose it
 - **Accounts:** Google login (Supabase) to save progress, or guest mode that saves on the device
 - **Language:** Bahasa Melayu by default, with an English option
