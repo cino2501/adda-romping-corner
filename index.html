@@ -150,7 +150,10 @@ img { max-width: 100%; }
 <script>
 (()=>{
  const m=document.getElementById("arcMuat"),t=m.querySelector("p"),b=m.querySelector("button");let siap=false,en=false;
- try{en=localStorage.getItem("adda-romping-corner-lang")==="en"}catch(e){}
+ // A new player from an overseas game list starts in English. Anyone who has played before keeps their language.
+ try{const L="adda-romping-corner-lang";
+  if(!localStorage.getItem(L)&&!localStorage.getItem("adda-romping-corner-save-v1")&&/^(foundplay|webgame|itch)/i.test(new URLSearchParams(location.search).get("dari")||""))localStorage.setItem(L,"en");
+  en=localStorage.getItem(L)==="en"}catch(e){}
  if(en){t.textContent="Getting the kitchen ready…";b.textContent="Try again"}
  // If something does not load, say so and offer a button. A slow phone that gets there later still opens the game.
  window.arcMuatGagal=()=>{if(siap)return;m.classList.add("gagal");b.hidden=false;t.textContent=en?"The kedai can't open yet. Check your internet and try again.":"Kedai belum dapat dibuka. Semak internet dan cuba lagi."};
