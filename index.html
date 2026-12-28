@@ -1408,8 +1408,6 @@ svg { display: block; }
 }
 </style><style>
 #arcKitchen{z-index:90}
-#arcKitchen .card{width:min(580px,96vw);text-align:left;font:600 14px/1.45 var(--font-body)}
-#arcKitchen .btn{font:800 14px var(--font-body);min-height:41px;margin:4px;padding:8px 13px}
 #arcKitchenBtn{background:#fff2d4;color:#54361e;border:0;border-radius:11px;min-height:43px;font:800 14px var(--font-body);cursor:pointer}
 /* Cooking steps that read the food */
 .ak{gap:5px}
@@ -1615,17 +1613,6 @@ svg { display: block; }
 .sv.dock .svcard:has(.arcCook) .chip:not(.on){display:none}
 @media(max-aspect-ratio:11/10){.sv.dock .svcard:has(.arcCook){width:100%}}
 </style><style>
-#arcKitchen .card{padding:14px 18px;display:block;max-height:none}
-#arcKitchen .prepTop{display:flex;align-items:center;justify-content:space-between;gap:5px}
-#arcKitchen .arcNews{margin:8px 0;padding:6px 10px}
-#arcKitchen h3,#arcKitchen p{margin:6px 0;font-size:14px}
-#arcKitchen details{padding:8px 0;border-block:1px solid #ccd4c9;margin:10px 0}
-#arcKitchen summary{cursor:pointer;color:#19553e}
-#arcKitchen #kBatch{display:flex;gap:5px;align-items:stretch;flex-wrap:wrap}
-#kBatch .btn{flex:1;margin:0;min-height:44px}
-#kBatch p{width:100%}
-#prepUses{color:#365c47;font-size:12px;line-height:1.4;margin-top:6px}
-#kBatch .btn.chosen{background:#ffda77;color:#273a24;box-shadow:0 3px #b37511}
 .sv.dock .svcard:has(.nmods,.drawer,.addtray,.stkrow2,.tt .hitray){width:min(490px,calc(100vw - 147px));gap:5px}
 .sv.dock .svcard:has(.nmods,.drawer,.addtray,.stkrow2,.tt .hitray) .chip:not(.on){display:none}
 .sv.dock .nmods{width:min(420px,100%)}
@@ -1652,9 +1639,6 @@ svg { display: block; }
 .tug:has(#chefMarks:not([hidden])) i{visibility:hidden}
 #chefMarks{z-index:1}
 #arcPeriodLabel{max-width:100%;line-height:1.2;letter-spacing:0;text-align:center}
-#arcKitchen .btn{margin:3px 1px}
-#arcKitchen #kBatch .btn{margin:1px}
-@media(max-height:450px){#arcKitchen .card{padding:10px 14px}#arcKitchen .btn{font-size:13px}#arcKitchen .prepTop{font-size:13px}}
 
 #arcSisi{position:absolute;right:max(12px,var(--gutter-r,0px));bottom:10px;z-index:23;display:flex;gap:8px;align-items:flex-end}
 #arcSisi button{border:0;border-radius:12px;min-height:48px;padding:6px 14px;font:800 13px/1.2 var(--font-body);cursor:pointer;box-shadow:0 3px 12px #0004;text-align:left;background:#ffd875;color:#163e31}
@@ -1684,7 +1668,6 @@ svg { display: block; }
 #arcStokOv .rdr{font-style:normal;color:#fff;border-radius:8px;padding:8px 14px;font-size:16px}
 @keyframes arcNo{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .arcPick.arcHabis{color:#a52219}
-#arcKitchen .card{max-width:100%;box-sizing:border-box}
 @media(max-width:620px) and (orientation:landscape){.hud .signboard{display:none}}
 #arcResult .naik{color:#1f6b4c}
 .arcSyarat{display:grid;grid-template-columns:18px 40px minmax(0,1fr);gap:4px;align-items:baseline;color:#8a2f1c}
@@ -2014,7 +1997,7 @@ svg { display: block; }
     <div class="arcTiga" id="arcTigaTamat" data-noi18n hidden></div><div id="arcResult" hidden></div><div class="receipt" id="receipt"></div>
     <div class="unlocks" id="endUnlocks"></div>
     <p id="endNote"></p>
-    <div class="endbtns arcUtama"><button class="btn" id="nextBtn" type="button">Malam seterusnya</button><button class="btn ghost" id="againBtn" type="button">Cuba lagi</button><button class="btn ghost" id="endShop" type="button" hidden data-noi18n></button></div><div class="endbtns" id="arcLain"><button class="btn gold" id="shareBtn" type="button">Kongsi</button><button class="btn gold chbtn" id="chBtn" type="button">Cabar kawan</button><button class="btn ghost" id="mapBtn" type="button">Menu</button><button class="btn ghost" id="endHome" type="button"><svg class=ico aria-hidden=true><use href=#i-home></use></svg></button></div>
+    <div class="endbtns arcUtama"><button class="btn" id="nextBtn" type="button">Malam seterusnya</button><button class="btn ghost" id="againBtn" type="button">Cuba lagi</button><button class="btn ghost" id="endShop" type="button" hidden data-noi18n></button><button class="btn ghost" id="endDapur" type="button" hidden data-noi18n></button></div><div class="endbtns" id="arcLain"><button class="btn gold" id="shareBtn" type="button">Kongsi</button><button class="btn gold chbtn" id="chBtn" type="button">Cabar kawan</button><button class="btn ghost" id="mapBtn" type="button">Menu</button><button class="btn ghost" id="endHome" type="button"><svg class=ico aria-hidden=true><use href=#i-home></use></svg></button></div>
   </div>
 </div>
 <div class="overlay" id="cardOv" hidden>
@@ -2261,7 +2244,7 @@ function arcTajuk(){
  a("mapTitle").textContent=lv?t[0]:b.firstChild.nodeValue.trim();a("mapSub").textContent=lv?t[1]:"";a("mapSub").hidden=!lv;
 }
 // Equipment Shop: one screen, no scrolling. Picture tabs, a page of items, one line on the chosen item, one button.
-const ARC_PIC={"tool":["knife","tables","wok","fryer","grill","teh","aircond","roti","lesung","kisar","rak","botol","pemasa","setpro","neon"],"epos":["pos","epos_qr","soundbox","epos_loyal","epos_ai","epos_web"],"staff":["cashier","amir","siti","muthu","gayah","ahseng","ali","paklong","zul","danish"],"decor":["orchid","flag","rattan","pelita","lantern","aquarium","cat2","jukebox","umbrella","xmastree","limau_cny","kolam","bungaraya","tikar","kalendar","ketupat","wau","labu","buntingmy","songket","tudung","gambar","congkak","tin","gasing","keris","rebana","batik","sangkar","tempayan","payungkertas","tv","wayang","kompang","basikal","pisang","bakul","motor"],"outfit":["apron_support","hat_support","apron_pink","apron_batik","hat_gold","apron_thai","apron_bistro","apron_deepavali","hat_santa","apron_cny","hat_streak","hat_songkok"],"kedai":["tier2","tier3","tier4","paint_pandan","paint_kuning","paint_biru","paint_pink","paint_putih","paint_oren","paint_laut","floor_bw","floor_merah","floor_hex","floor_wood","floor_peranakan","floor_terrazzo","sign_kopitiam","sign_kayu","sign_neon","sign_batik","sign_gold"],"boost":["kopi","flyer","sambal"],"ikon":["_kuali","_dapur","_buku","_pingat","_hadiah","_pokok","_kedaiku","_staf","_pos","_pasu","_topi","_kopio","_ketupat","_limau_cny","_pelita","_flag","_lantern","_kolam"]};
+const ARC_PIC={"dapur":["sambal","doh","hirisan","cili","bawang","tumbuk","tepung","air","uli","basuh","kupas","hiris"],"tool":["knife","tables","wok","fryer","grill","teh","aircond","roti","lesung","kisar","rak","botol","pemasa","setpro","neon"],"epos":["pos","epos_qr","soundbox","epos_loyal","epos_ai","epos_web"],"staff":["cashier","amir","siti","muthu","gayah","ahseng","ali","paklong","zul","danish"],"decor":["orchid","flag","rattan","pelita","lantern","aquarium","cat2","jukebox","umbrella","xmastree","limau_cny","kolam","bungaraya","tikar","kalendar","ketupat","wau","labu","buntingmy","songket","tudung","gambar","congkak","tin","gasing","keris","rebana","batik","sangkar","tempayan","payungkertas","tv","wayang","kompang","basikal","pisang","bakul","motor"],"outfit":["apron_support","hat_support","apron_pink","apron_batik","hat_gold","apron_thai","apron_bistro","apron_deepavali","hat_santa","apron_cny","hat_streak","hat_songkok"],"kedai":["tier2","tier3","tier4","paint_pandan","paint_kuning","paint_biru","paint_pink","paint_putih","paint_oren","paint_laut","floor_bw","floor_merah","floor_hex","floor_wood","floor_peranakan","floor_terrazzo","sign_kopitiam","sign_kayu","sign_neon","sign_batik","sign_gold"],"boost":["kopi","flyer","sambal"],"ikon":["_kuali","_dapur","_buku","_pingat","_hadiah","_pokok","_kedaiku","_staf","_pos","_pasu","_topi","_kopio","_ketupat","_limau_cny","_pelita","_flag","_lantern","_kolam"]};
 const ARC_TERANG={
  knife:["Potong bahan dengan kurang tap. Senang nak kena garis.","Fewer taps to chop, and easier to hit the line."],
  tables:["Dua meja lagi. Lebih ramai boleh makan di kedai.","Two more tables, so more people can eat in."],
@@ -2438,7 +2421,7 @@ function arcStokPilih(box,day,detail,then){
  const low=arcStokHari(day);box.hidden=!low.length;box.textContent="";if(!low.length)return;
  const draw=()=>{
   const mine=arcStokBeli(day);
-  box.innerHTML="<b>"+arcText("Stok rendah. Beli satu:","Low stock. Buy one:")+"</b>"+low.map(x=>'<button type="button" data-b="'+x.id+'" aria-pressed="'+(mine===x.id)+'">'+__I[arcBahan[x.id][1]]+"<span>"+arcNamaBahan(x.id)+"<small>"+(mine===x.id?arcText("✓ Cukup","✓ Enough"):arcText("cukup "+x.left+" pesanan","enough for "+x.left+(x.left===1?" order":" orders")))+(detail?" · "+x.use.slice(0,2).map(d=>yi(d.n)).join(", ")+(x.use.length>2?" +"+(x.use.length-2):""):"")+"</small></span></button>").join("");
+  box.innerHTML="<b>"+arcText("Dua bahan tinggal sikit. Tambah satu:","Two items are running low. Top up one:")+"</b>"+low.map(x=>'<button type="button" data-b="'+x.id+'" aria-pressed="'+(mine===x.id)+'">'+__I[arcBahan[x.id][1]]+"<span>"+arcNamaBahan(x.id)+"<small>"+(mine===x.id?arcText("✓ Cukup","✓ Enough"):arcText("cukup "+x.left+" pesanan saja","enough for only "+x.left+(x.left===1?" order":" orders")))+(detail?" · "+x.use.slice(0,2).map(d=>yi(d.n)).join(", ")+(x.use.length>2?" +"+(x.use.length-2):""):"")+"</small></span></button>").join("");
   box.querySelectorAll("button").forEach(b=>b.onclick=()=>{_a.arcStok={d:day,b:b.dataset.b};te();G.tap();draw();box.querySelector('[data-b="'+b.dataset.b+'"]').focus({preventScroll:true});then&&then()});
  };draw();
 }
@@ -2608,49 +2591,72 @@ function arcPlan(day){
 }
 function arcBatchName(id){return id==="tumbuk"?"Sambal":id==="tebar"?arcText("Doh","Dough"):arcText("Hirisan","Slicing")}
 function arcMaster(id){return Math.min(3,_a.arcSkill?.[id]||0)}
-function arcKitchen(){
- const day=(_a.nday||0)+1,plan=arcPlan(day),t=arcText;
- const panel=a("arcKitchen");panel.hidden=false;
- const dishes=v.filter(d=>da[d.a]<=day&&arcMaster(d.a)>=3);
- panel.innerHTML='<div class="card"><div class="prepTop"><button class="btn gold" id="kClose">← '+t("Kembali","Back")+'</button><b>'+t("Dapur, Hari ","Kitchen, Day ")+day+'</b><button class="btn" id="kOpen">'+t("Buka kedai","Open shop")+'</button></div>'+
- '<div class="arcNews"><b>'+plan.name+' · RM15</b> '+t("Dua pesanan tepat waktu, 4★ atau lebih","Two on-time orders at 4★ or better")+'<br>'+plan.list.map(id=>U(id).n).join(" / ")+'</div>'+
- '<div id="kStok" class="arcStok" hidden></div><h3>'+t("Pilih satu bahan · Jimat satu langkah untuk 3 pesanan","Pick one batch · Skip a step on 3 orders")+'</h3><div id="kBatch"></div><div id="prepUses"></div>'+
- '<details><summary>'+t("Menu hari ini & pelanggan","Today’s menu & customers")+'</summary><p>'+t("Pagi 8–11 · Tengah hari 11–5 · Malam 5–12","Breakfast 8–11 · Lunch 11–5 · Supper 5–12")+'</p>'+U(plan.special).n+(plan.cafe?' · '+U(plan.cafe).n:'')+'<p>'+arcLoyaltyText()+'</p></details>'+
- '<h3>'+t("Hidangan istimewa","House speciality")+'</h3><p>'+t("Setiap hidangan tepat waktu 4★ ke atas dapat satu tanda. ★ Belajar · ★★ Kuah biasa automatik · ★★★ Hidang biasa automatik. Pilih satu hidangan 3 tanda untuk tip RM2. Permintaan khas masih perlu diikut.","Earn a mark for each on-time 4★ serve. ★ Apprentice · ★★ Automatic routine gravy · ★★★ Automatic standard plating. Choose a three-mark speciality for RM2 extra. Special requests still need your attention.")+'</p><div id="kList"></div></div>';
- arcStokPilih(a("kStok"),day,true);
- a("kOpen").onclick=()=>{panel.hidden=true;a("arcStart").click()};
- panel.scrollTop=0;
- a("kClose").onclick=()=>{panel.hidden=true;arcHome();a("arcKitchenBtn").focus()};
- const options=[["tumbuk","Sambal",[t("Cili","Chilli"),t("Bawang","Onion"),t("Tumbuk","Pound")]],["tebar",t("Doh","Dough"),[t("Tepung","Flour"),t("Air","Water"),t("Uli","Knead")]],["cut",t("Hirisan","Slicing"),[t("Basuh","Wash"),t("Kupas","Peel"),t("Hiris","Slice")]]];
- const btn=(parent,label,cb)=>{const node=document.createElement("button");node.type="button";node.className="btn";node.textContent=label;node.onclick=cb;parent.append(node);return node};
- const batch=a("kBatch");
- function show(){
-  batch.replaceChildren();
-  const uses=a("prepUses");uses.textContent="";
-  for(const [id,name,steps] of options){
-   const eligible=v.filter(d=>da[d.a]<=day&&d.steps.length>1&&d.steps.some(step=>step.g===id));
-   if(!eligible.length)continue;
-   const examples=eligible.map(d=>d.n);
-   if(!_a.arcPrep||_a.arcPrep===id)uses.append(Object.assign(document.createElement("div"),{textContent:name+" · "+examples.slice(0,2).join(", ")+(examples.length>2?" +"+(examples.length-2):"")}));
-   const choice=btn(batch,(_a.arcPrep===id?"✓ ":"")+name,()=>{
-    let index=0;batch.replaceChildren();uses.textContent=examples.join(" · ");
-    const prompt=document.createElement("p");batch.append(prompt);
-    const draw=()=>prompt.textContent=name+" · "+steps.map((s,i)=>i<index?"✓":s).join(" → ");
-    draw();
-    for(const label of steps.slice().sort(()=>Math.random()-.5))btn(batch,label,()=>{
-     if(label!==steps[index]){G.bad();index=0;draw();return}
-     G.tap();index++;draw();
-     if(index===steps.length){_a.arcPrep=id;te();show()}
-    });
-    btn(batch,"Undur",show);
-   });
-   if(_a.arcPrep===id)choice.classList.add("chosen");
-  }
-  if(_a.arcPrep)btn(batch,t("Batal","Cancel"),()=>{_a.arcPrep=null;te();show()});
+// Kitchen: get one ingredient ready before the day starts, and choose a signature dish.
+const ARC_SEDIA=[
+ ["tumbuk","sambal",["Sambal","Sambal"],["Tumbuk sambal","pounding"],[["cili","Cili","Chilli"],["bawang","Bawang","Onion"],["tumbuk","Tumbuk","Pound"]]],
+ ["tebar","doh",["Doh","Dough"],["Tebar doh","stretching"],[["tepung","Tepung","Flour"],["air","Air","Water"],["uli","Uli","Knead"]]],
+ ["cut","hirisan",["Hirisan","Slices"],["Potong","slicing"],[["basuh","Basuh","Wash"],["kupas","Kupas","Peel"],["hiris","Hiris","Slice"]]]];
+var arcDapurTab="sedia",arcDapurMuka=0;
+function arcKitchen(buka){
+ // As a click handler it is given the click itself; only a function means "open that day".
+ if(typeof buka!=="function")buka=null;
+ const day=(_a.nday||0)+1,plan=arcPlan(day),t=arcText,panel=a("arcKitchen");
+ arcDapurTab="sedia";arcDapurMuka=0;panel.hidden=false;panel.dataset.noi18n="";
+ arcPicUji("dapur",()=>{if(!panel.hidden)arcKitchen(buka)});
+ panel.innerHTML='<div class="dpr"><header><button type="button" id="kClose" aria-label="'+t("Kembali","Back")+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button><b>'+t("Dapur","Kitchen")+"</b><span>"+t("Hari ","Day ")+day+'</span></header>'+
+ '<div class="dTab"><button type="button" data-t="sedia">'+t("Siapkan bahan","Get ready")+'</button><button type="button" data-t="istimewa">'+t("Menu istimewa","Signature dish")+'</button></div>'+
+ '<main></main><footer><button type="button" id="kOpen">'+t("Buka kedai, Hari ","Open the shop, Day ")+day+"</button></footer></div>";
+ const isi=panel.querySelector("main");
+ a("kOpen").onclick=()=>{panel.hidden=true;buka?buka():a("arcStart").click()};
+ a("kClose").onclick=()=>{panel.hidden=true;if(buka)return a("endDapur").focus({preventScroll:true});arcHome();const b=a("startOv").hidden?a("arcKitchenBtn"):a("kDapur");b.focus({preventScroll:true})};
+ const senarai=(l,n)=>l.slice(0,n).map(d=>yi(d.n)).join(", ")+(l.length>n?t(" dan "+(l.length-n)+" lagi"," and "+(l.length-n)+" more"):"");
+ const guna=g=>v.filter(d=>da[d.a]<=day&&d.steps.length>1&&d.steps.some(s=>s.g===g));
+ // Step one: what today asks for, low stock, and one ingredient.
+ function sedia(){
+  isi.className="dSedia";
+  isi.innerHTML='<div class="dKiri"><section class="dMisi"><b>'+t("Misi hari ini: +RM15","Today’s goal: +RM15")+"</b><p>"+t("Hidang 2 pesanan ini dengan 4★ sebelum lambat:","Serve 2 of these with 4★ before they are late:")+"<br><strong>"+plan.list.map(id=>yi(U(id).n)).join(" · ")+'</strong></p></section><div id="kStok" class="arcStok" hidden></div></div><section class="dBahan"><h3></h3><p class="dKata"></p><div id="kBatch"></div></section>';
+  arcStokPilih(a("kStok"),day,false);pilih();
  }
- show();
- for(const dish of dishes)btn(a("kList"),(_a.arcHouse===dish.a?"✓ ":"")+dish.n,()=>{_a.arcHouse=dish.a;te();arcKitchen()});
- if(!dishes.length)a("kList").textContent=t("Lihat kemajuan dalam Buku Resipi.","See progress in the recipe book.");
+ const tajuk=(x,y)=>{isi.querySelector("h3").textContent=x;isi.querySelector(".dKata").textContent=y};
+ function pilih(){
+  const box=a("kBatch"),siap=ARC_SEDIA.find(x=>x[0]===_a.arcPrep);box.className="";
+  if(siap){
+   const l=guna(siap[0]);tajuk(t(siap[2][0]+" dah siap",siap[2][1]+(siap[0]==="cut"?" are ready":" is ready")),t("3 pesanan pertama yang guna bahan ini tak perlu langkah \""+siap[3][0]+"\".","The first 3 orders that use it skip the "+siap[3][1]+" step."));
+   box.className="dSiap";box.innerHTML='<div class="dBesar">'+arcPic("dapur",siap[1])+"<span>"+t("Untuk: ","For: ")+senarai(l,3)+'</span></div><button type="button" class="dLembut">'+t("Tukar bahan","Change")+"</button>";
+   box.querySelector("button").onclick=()=>{_a.arcPrep=null;te();G.tap();pilih()};return;
+  }
+  tajuk(t("Pilih satu bahan untuk disiapkan","Choose one thing to get ready"),t("3 pesanan pertama yang guna bahan itu siap lebih cepat, kurang satu langkah.","The first 3 orders that use it are quicker, with one step fewer."));
+  for(const x of ARC_SEDIA){
+   const l=guna(x[0]);if(!l.length)continue;
+   const b=document.createElement("button");b.type="button";b.innerHTML=arcPic("dapur",x[1])+"<b>"+t(...x[2])+"</b><small>"+senarai(l,l.length>2?1:2)+"</small>";b.onclick=()=>{G.tap();buat(x)};box.append(b);
+  }
+ }
+ function buat(x){
+  const box=a("kBatch"),langkah=x[4],acak=langkah.map((_,i)=>i).sort(()=>Math.random()-.5);let n=0;
+  if(acak.every((k,i)=>k===i))acak.reverse();
+  box.className="dBuat";
+  box.innerHTML=acak.map(i=>'<button type="button" data-i="'+i+'">'+arcPic("dapur",langkah[i][0])+"<b>"+t(langkah[i][1],langkah[i][2])+"</b><i></i></button>").join("")+'<button type="button" class="dLembut">'+t("Pilih bahan lain","Choose something else")+"</button>";
+  const kata=salah=>tajuk(t("Buat "+x[2][0].toLowerCase()+": tap ikut urutan","Make "+x[2][1].toLowerCase()+": tap in this order"),(salah?t("Belum lagi. Tap ","Not yet. Tap "):"")+(salah?t(langkah[n][1],langkah[n][2])+t(" dulu."," first."):langkah.map((s,i)=>(i+1)+" "+t(s[1],s[2])).join("  →  ")));
+  kata();
+  box.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{
+   if(+b.dataset.i!==n){if(+b.dataset.i<n)return;G.bad();b.classList.remove("no");void b.offsetWidth;b.classList.add("no");kata(true);return}
+   G.tap();b.classList.add("ok");b.querySelector("i").textContent=++n;kata();
+   if(n===langkah.length){_a.arcPrep=x[0];te();G.ok();setTimeout(()=>{if(box.isConnected&&_a.arcPrep===x[0])pilih()},450)}
+  });
+  box.querySelector(".dLembut").onclick=()=>{if(n<langkah.length){G.tap();pilih()}};
+ }
+ // Step two: dishes grow by being served well; a full three-star dish can be the signature.
+ function istimewa(){
+  const per=innerWidth>innerHeight?innerHeight>=640?8:innerWidth>=700?4:2:innerHeight>=720?5:innerHeight>=640?4:innerHeight>=600?3:2,l=v.filter(d=>da[d.a]<=day).map((d,i)=>[d,i]).sort((x,y)=>(y[0].a===_a.arcHouse)-(x[0].a===_a.arcHouse)||arcMaster(y[0].a)-arcMaster(x[0].a)||x[1]-y[1]).map(x=>x[0]);
+  const muka=Math.ceil(l.length/per);arcDapurMuka=Math.min(arcDapurMuka,muka-1);const fans=_a.arcFans||0;
+  isi.className="dIstimewa";
+  isi.innerHTML='<section class="dMisi"><b>'+t("Hidang dengan 4★ sebelum lambat, dapat 1 bintang","Serve with 4★ before it’s late to earn 1 star")+"</b><ul><li><i>★</i>"+t("Bayaran naik 4% untuk setiap bintang","Pays 4% more for each star")+"</li><li><i>★★</i>"+t("Kuah pesanan biasa siap sendiri","Gravy on plain orders does itself")+"</li><li><i>★★★</i>"+t("Pesanan biasa dihidang sendiri. Boleh jadi menu istimewa: tip +RM2","Plain orders plate themselves. Can be your signature: RM2 extra tip")+'</li></ul></section><section class="dSenarai"><div id="kList">'+l.slice(arcDapurMuka*per,arcDapurMuka*per+per).map(d=>{const m=arcMaster(d.a),ini=_a.arcHouse===d.a&&m>=3;return'<div class="'+(ini?"ini":"")+'"><span class="di">'+g(d.a)+"</span><span><b>"+yi(d.n)+'</b><em aria-label="'+m+' / 3">'+"★".repeat(m)+"<s>"+"★".repeat(3-m)+"</s></em></span>"+(m<3?"<small>"+t(3-m+" bintang lagi",3-m+(m===2?" star to go":" stars to go"))+"</small>":'<button type="button" data-id="'+d.a+'"'+(ini?' aria-pressed="true"':"")+">"+(ini?t("✓ Istimewa","✓ Signature"):t("Pilih","Choose"))+"</button>")+"</div>"}).join("")+'</div><div class="kMuka"'+(muka<2?" hidden":"")+'><button type="button" class="kKiri" aria-label="'+t("Muka sebelum","Previous page")+'"'+(arcDapurMuka?"":" disabled")+'><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button><span>'+t("Muka ","Page ")+(arcDapurMuka+1)+" / "+muka+'</span><button type="button" class="kKanan" aria-label="'+t("Muka seterusnya","Next page")+'"'+(arcDapurMuka<muka-1?"":" disabled")+'><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button></div></section>';
+  isi.querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>{_a.arcHouse=b.dataset.id;arcDapurMuka=0;te();G.ok();istimewa()});
+  isi.querySelector(".kKiri").onclick=()=>{arcDapurMuka--;G.tap();istimewa()};isi.querySelector(".kKanan").onclick=()=>{arcDapurMuka++;G.tap();istimewa()};
+ }
+ const lukis=()=>{panel.querySelectorAll(".dTab button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===arcDapurTab));arcDapurTab==="sedia"?sedia():istimewa()};
+ panel.querySelectorAll(".dTab button").forEach(b=>b.onclick=()=>{if(b.dataset.t===arcDapurTab)return;arcDapurTab=b.dataset.t;G.tap();lukis()});
+ lukis();
 }
 
 function arcLoyaltyText(){
@@ -2798,14 +2804,14 @@ function arcPrepFor(ticket){
   node.textContent=qd(ticket).map(step=>f[step.g]).join(" · ");
   const badge=document.createElement("div");badge.className="arcReady";badge.textContent="✓ "+arcBatchName(ticket.prepared)+" "+arcText("siap","ready");node.before(badge);
  }
- arcChefMessage(arcText("Bahan siap","Batch ready")+" · "+f[ticket.prepared]+" · "+Ql.batch.left+"×");
+ arcChefMessage(arcText(arcBatchName(ticket.prepared)+" dah siap. Langkah "+f[ticket.prepared]+" dilangkau",arcBatchName(ticket.prepared)+" ready. One step skipped")+(Ql.batch.left?arcText(" · "+Ql.batch.left+" pesanan lagi"," · "+Ql.batch.left+(Ql.batch.left===1?" order left":" orders left")):""));
 }
 function arcProgress(ticket,score){
  if(!Ql.local||ticket.late||score<.7||ticket.noteOk===false)return;
  const id=ticket.dish.a;
  _a.arcSkill||={};const before=arcMaster(id);_a.arcSkill[id]=Math.min(3,before+1);
  if(before<2)arcChefMessage("★".repeat(before+1)+" "+yi(ticket.dish.n)+" · "+arcText("bayaran","pay")+" +"+4*(before+1)+"%");
- if(before===2)arcChefMessage("★★★ "+ticket.dish.n+" · "+arcText("Pilih di Dapur","Select in Kitchen"));
+ if(before===2)arcChefMessage("★★★ "+ticket.dish.n+" · "+arcText("Boleh jadi menu istimewa di Dapur","Can be your signature dish in Kitchen"));
  if(Ql.local.list.includes(id)&&Ql.local.hits<2){
   const plan=Ql.local;plan.hits++;
   if(plan.hits===2){_a.wallet=J(_a.wallet+15);plan.won=true}
@@ -6164,9 +6170,12 @@ function arcHujungBuka(id){
   (id==="mapBtn"?document.querySelector(".arcUtama"):a("arcLain")).insertBefore(a("mapBtn"),id==="mapBtn"?null:a("endHome"));
   // The shop is one tap away whenever something new is affordable. Daily gives everyone the same tools, so not there.
   const n=ze(),kedai=n>0&&!Ql.harian&&!et&&wt()>2,b=a("endShop"),again=a("againBtn");
-  b.hidden=!kedai;b.innerHTML=document.querySelector("#hShop svg").outerHTML+arcText("Kedai","Shop")+'<span class="dot">'+n+"</span>";
+  b.hidden=!kedai;b.innerHTML=arcPic("ikon","_kuali",document.querySelector("#hShop svg").outerHTML)+"<span>"+arcText("Kedai","Shop")+'</span><span class="dot">'+n+"</span>";
   b.setAttribute("aria-label",arcText("Kedai Peralatan, "+n+" barang mampu dibeli","Equipment Shop, "+n+" items you can afford"));
-  if(kedai&&id==="nextBtn")a("arcLain").prepend(again);else a("nextBtn").after(again);
+  // The kitchen gets the next day ready, so it shows only when that is the day the main button opens.
+  const dp=a("endDapur"),dapur=Ql.mode==="normal"&&!Ql.challenge&&!Ql.practice&&!Ql.harian&&!et&&(_a.nday||0)>0&&(id==="nextBtn"?Ql.L.num===_a.nday:id==="againBtn"&&Ql.L.num===_a.nday+1);
+  dp.hidden=!dapur;dp.innerHTML=arcPic("ikon","_dapur")+"<span>"+arcText("Dapur","Kitchen")+"</span>";dp.setAttribute("aria-label",arcText("Dapur, siapkan bahan dulu","Kitchen, get ready first"));dp.onclick=()=>arcKitchen(()=>a(id).click());
+  if((kedai||dapur)&&id==="nextBtn")a("arcLain").prepend(again);else a("nextBtn").after(again);
   b.onclick=()=>{Pi("tabShop");a("arcTerusBtn").textContent=a(id).textContent;a("arcTerusBtn").onclick=()=>a(id).click();a("arcTerus").hidden=false};
   const ov=a("endOv");ov.scrollTop=0;ov.querySelector(".card").scrollTop=0;a(id).focus({preventScroll:true});
 }
@@ -6409,7 +6418,7 @@ body:has(.app.cooking) .coach{bottom:auto;top:calc(72px + env(safe-area-inset-to
 .sv.dock .svcard,.sv.dock .svcard:has(.hirow){width:min(100%,640px);max-width:none;max-height:100%;padding:12px 14px calc(14px + env(safe-area-inset-bottom,0px));gap:9px;box-sizing:border-box}
 .tracker .arcPinta{background:#ffe7b0;color:#6b3a00}
 /* windows and messages */
-.overlay>.card,#arcKitchen .card,#arcStokOv .card{width:100%;max-width:min(100%,640px);box-sizing:border-box}
+.overlay>.card,#arcStokOv .card{width:100%;max-width:min(100%,640px);box-sizing:border-box}
 .toast,.panhint{width:max-content;max-width:calc(100% - 24px);box-sizing:border-box}
 .app.cooking #arcBar{top:calc(var(--top) + 78px);bottom:auto;left:10px;width:auto;max-width:78%}
 .app.cooking #arcPans{top:calc(var(--top) + 78px);bottom:auto}
@@ -6576,6 +6585,50 @@ body:has(.app.cooking) .coach{bottom:auto;top:calc(72px + env(safe-area-inset-to
 @media(orientation:landscape) and (max-height:350px){.kGrid{padding:7px 8px;gap:6px}.kItem{padding:2px 3px 3px;gap:0;font-size:12px}.kItem b{font-size:12.5px}.kInfo{margin-top:7px;padding:7px 10px 11px}.kTab button{font-size:12px}}
 @media(orientation:landscape) and (max-width:699px){.kedaiOn .shop{grid-template-columns:140px minmax(0,1fr) 196px}.kMuka{gap:6px;font-size:13px}.kMuka button{width:50px}.arcNav button,#homeOv .arcNav #arcKitchenBtn{gap:4px;font-size:13.5px}}
 @media(orientation:landscape) and (min-height:640px){.kInfo .arcPic{display:block;width:170px;height:170px;margin:8px auto}.kInfo strong{font-size:20px}.kInfo p{font-size:16px}.kInfo small{font-size:14px}.kItem .arcPic{flex-basis:120px}.kItem{font-size:14px}.kItem b{font-size:15px}}
+/* Day end: shop and kitchen as small picture buttons beside the main one */
+.endbtns.arcUtama{align-items:stretch}#endShop,#endDapur{position:relative;flex:0 0 64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-height:58px;padding:3px 2px 5px;overflow:visible;font:800 13px/1.1 var(--font-body)}#endShop[hidden],#endDapur[hidden]{display:none}
+.endbtns.arcUtama #endShop,.endbtns.arcUtama #endDapur{flex:0 0 64px;padding:3px 2px 5px;font-size:13px}#endShop .arcPic,#endDapur .arcPic{width:36px;height:36px}#endShop .dot{position:absolute;top:-5px;right:-4px}
+@media(orientation:landscape) and (max-height:520px){.endbtns.arcUtama #endShop,.endbtns.arcUtama #endDapur{flex:0 0 auto;flex-direction:row;gap:5px;min-height:48px;padding:3px 12px 5px 8px}}
+/* Kitchen */
+#arcKitchen:not([hidden]){padding:0;display:block;overflow:hidden;background:#f3e9d2}
+.dpr{display:flex;flex-direction:column;height:100%;color:var(--ink);font:600 14px/1.3 var(--font-body)}
+.dpr button{font-family:var(--font-body);color:inherit;border:0;cursor:pointer}
+.dpr header{display:flex;align-items:center;gap:10px;flex:none;min-height:58px;box-sizing:border-box;padding:5px max(10px,var(--gutter-r,0px)) 5px max(10px,var(--gutter-l,0px));background:var(--red);border-bottom:3px solid var(--gold);color:#fffdf6}
+.dpr header b{font:400 24px/1 var(--font-sign);margin-right:auto}.dpr header span{font-weight:800;font-size:16px}
+#kClose{width:44px;height:44px;border-radius:12px;background:#a82a20;display:grid;place-items:center}#kClose svg{width:24px;height:24px;fill:none;stroke:#fffdf6;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.dTab{display:grid;grid-template-columns:1fr 1fr;flex:none;background:#e6d8b8}
+.dTab button{min-height:46px;background:none;font-weight:800;font-size:15px}.dTab [aria-pressed=true]{background:#f3e9d2;box-shadow:inset 0 4px var(--red)}
+.dpr main{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;padding:10px 12px}
+.dpr footer{flex:none;padding:8px 12px calc(12px + env(safe-area-inset-bottom,0px))}
+#kOpen{width:100%;min-height:56px;border-radius:16px;background:#ffcc55;box-shadow:0 4px #b87517;color:#173f30;font:400 21px/1.1 var(--font-sign)}#kOpen:active{transform:translateY(2px);box-shadow:0 2px #b87517}
+.dMisi,.dBahan{background:#fffdf6;border-radius:14px;padding:9px 12px}.dMisi{background:#fff2ce}
+.dMisi b{font-size:15px}.dpr p{margin:2px 0 0;font-size:14px;line-height:1.3;color:#3d4a44}.dMisi strong{color:var(--ink)}
+.dKiri{display:grid;gap:10px;align-content:start}.dpr .arcStok button{flex:1 1 40%;text-align:left}.dpr .arcStok b{width:100%}
+.dBahan{flex:1;min-height:0;display:flex;flex-direction:column}.dpr h3{margin:0;font-size:17px;line-height:1.2}
+#kBatch{flex:1;min-height:0;display:grid;grid-template:minmax(0,1fr) auto/repeat(3,minmax(0,1fr));gap:8px;margin-top:9px;max-height:max(260px,38vh)}
+#kBatch>button:not(.dLembut){position:relative;min-width:0;min-height:0;padding:6px 4px 8px;border-radius:12px;background:#f3e9d2;box-shadow:0 3px #cfc4a8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:15px;line-height:1.15}
+#kBatch>button:active{transform:translateY(2px)}#kBatch b{font-weight:800}#kBatch small{font-size:12px;font-weight:700;color:#5a5746;line-height:1.15}
+#kBatch .arcPic{width:auto;max-width:100%;aspect-ratio:1;flex:0 1 110px;min-height:0}
+#kBatch>button i:not(.arcPic){position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;background:#1f6b4c;color:#fffdf6;font:800 16px/28px var(--font-body);display:none}
+#kBatch>.ok{background:#dcedd3;box-shadow:0 3px #a9c79b}#kBatch>.ok i:not(.arcPic){display:block}#kBatch>.no{animation:dSalah .3s}
+@keyframes dSalah{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}@media(prefers-reduced-motion:reduce){#kBatch>.no{animation:none;outline:3px solid var(--red)}}
+.dpr .dLembut{min-height:46px;border-radius:12px;background:#e6d8b8;box-shadow:0 3px #cbb98d;font-weight:800;font-size:15px}.dBuat .dLembut{grid-column:1/4}
+#kBatch.dSiap{display:flex;flex-direction:column;justify-content:space-between}.dBesar{flex:0 1 auto;min-height:0;min-width:0;display:flex;align-items:center;gap:12px;font-weight:700}.dBesar .arcPic{flex:0 0 112px;height:112px}
+.dMisi ul{list-style:none;margin:5px 0 0;padding:0;display:grid;gap:4px}.dMisi li{display:grid;grid-template-columns:48px 1fr;font-size:14px;line-height:1.25}.dMisi i{font-style:normal;color:#b87a00;letter-spacing:-1px}
+.dSenarai{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}#kList{display:grid;gap:6px;align-content:start}
+#kList>div{display:grid;grid-template-columns:46px minmax(0,1fr) auto;align-items:center;gap:8px;min-height:56px;box-sizing:border-box;padding:4px 10px 5px 8px;border-radius:12px;background:#fffdf6}#kList .ini{outline:3px solid var(--wall);outline-offset:-3px}
+#kList .di svg,#kList .di img{display:block;width:44px;height:44px}#kList b{display:block;font-weight:800;line-height:1.15}#kList em{font-style:normal;font-size:17px;line-height:1.1;color:#b87a00}#kList s{text-decoration:none;color:#d8cdb2}#kList small{font-size:13px;font-weight:700;color:#5a5746}
+#kList button{min-height:46px;padding:0 14px;border-radius:12px;background:#ffcc55;box-shadow:0 3px #b87517;font-weight:800;font-size:14px}#kList [aria-pressed]{background:#dcedd3;box-shadow:none}
+.dpr .kMuka{margin-top:auto}
+@media(max-height:600px) and (orientation:portrait){.dpr main{gap:7px;padding:7px 10px}.dKiri{gap:6px}.dMisi,.dBahan{padding:7px 10px}.dpr p,.dMisi li{font-size:13px;line-height:1.2}.dpr h3{font-size:16px}#kBatch{margin-top:6px}.dpr footer{padding-top:3px}#kOpen{min-height:50px}.dBesar .arcPic{flex-basis:70px;height:70px}}
+@media(orientation:landscape) and (max-width:699px){.dpr #kList{grid-template-columns:1fr}.dMisi li{grid-template-columns:40px 1fr}.dMisi b{font-size:13.5px}.dKiri{gap:4px}.dKiri .dMisi{padding:5px 9px}.dKiri .dMisi p{font-size:12px;line-height:1.15}.dpr .arcStok{gap:5px;font-size:12px}.dpr .arcStok button{padding:2px 6px;font-size:12px;line-height:1.1}.dpr .arcStok button>svg,.dpr .arcStok button>img{display:none}.dKiri{overflow-y:auto}#kBatch.dSiap .arcPic{flex-basis:62px;height:62px}.dSiap .dLembut{padding:0 9px;font-size:13.5px}.dBesar{gap:7px;font-size:13px}}
+@media(orientation:landscape){
+.dpr main{flex-direction:row;gap:12px;padding-left:max(12px,var(--gutter-l,0px));padding-right:max(12px,var(--gutter-r,0px))}.dKiri,.dIstimewa .dMisi{flex:0 0 38%}.dIstimewa .dMisi{align-self:flex-start;box-sizing:border-box}
+.dpr footer{padding-left:max(12px,var(--gutter-l,0px));padding-right:max(12px,var(--gutter-r,0px))}#kList{grid-template-columns:1fr 1fr}
+.dpr{display:grid;grid-template:auto minmax(0,1fr) auto/auto minmax(0,1fr)}.dpr header{grid-column:1;border-right:0;padding-right:14px}.dTab{grid-column:2;grid-row:1;border-bottom:3px solid var(--gold)}.dpr main,.dpr footer{grid-column:1/3}
+}
+@media(orientation:landscape) and (max-height:430px){.dpr header{min-height:52px;padding-top:2px;padding-bottom:2px}.dpr main{padding-top:8px;padding-bottom:4px}.dpr footer{padding-top:4px;padding-bottom:9px}#kOpen{min-height:46px;font-size:18px}.dpr p,.dMisi li{font-size:13px;line-height:1.22}.dKiri{gap:7px}.dMisi,.dBahan{padding:7px 10px}.dpr h3{font-size:15.5px}#kBatch{margin-top:6px}.dpr .kMuka button{height:44px}}
+@media(orientation:landscape) and (max-height:430px){#kBatch.dSiap{flex-direction:row;align-items:center;gap:10px}.dSiap .dLembut{flex:none;padding:0 14px}.dBesar .arcPic{flex-basis:86px;height:86px}#kBatch.dBuat{grid-template-rows:minmax(0,1fr) 44px}.dBuat .dLembut{min-height:44px}}
 </style>
 </body>
 </html>
