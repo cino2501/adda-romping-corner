@@ -1459,6 +1459,8 @@ svg { display: block; }
 .arcPack .addons{width:100%;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
 .arcPack .addons button{min-width:0;min-height:52px;opacity:.72;box-shadow:0 3px 7px #0004}
 .arcPack .addons button.done{opacity:1;outline:3px solid var(--good);background:#eef8ec}
+.akPack .addons button.lebih,.arcPack .addons button.lebih{position:relative;opacity:1;outline:3px solid var(--red);background:#ffe9e4}
+.addons button.lebih::after{content:"";position:absolute;right:5px;top:5px;width:16px;height:16px;border-radius:50%;background:linear-gradient(#fff,#fff) center/8px 2.5px no-repeat var(--red)}
 .arcPack .stkrow{display:grid;gap:8px;width:100%}
 .arcPack .stkrow button{min-height:46px;width:100%;box-shadow:0 3px 7px #0004;white-space:nowrap}
 #arcPans{position:absolute;left:135px;bottom:64px;z-index:24;display:flex;gap:7px}
@@ -4142,17 +4144,19 @@ ad.hinava=(root,ctx,done)=>{
  const quality=()=>arcMean(fish.map(x=>x.cure<.85?Math.max(0,x.cure/.85*.7):x.cure<=1.5?1:Math.max(.45,1-(x.cure-1.5))));
  F.hint("Perah <b>tiga biji limau</b> atas ikan tenggiri mentah.","Squeeze <b>three limes</b> over the raw mackerel.");
  const limeBtn=F.btn("Perah limau","Squeeze lime",()=>{if(phase!=="lime")return;limes++;G.tap();G.pour();setPips(limes-1,1);juice.setAttribute("opacity",.24*limes);ctx.fx.hit();if(limes===3){phase="mix";limeBtn.remove();spoon.setAttribute("opacity",1);spoon.setAttribute("transform","translate(130 88)");
-   F.hint("Gaul sampai ikan jadi <b>putih</b>.","Mix until the fish turns <b>white</b>.","Asam limau tukar ikan daripada jernih jadi putih. Gaul semua bahagian.","The lime turns the fish from clear to white. Mix every part.");doneBtn=F.btn("Dah putih","All white",()=>next(),"gold");requestAnimationFrame(Kl)}});
- function next(){if(phase!=="mix")return;const s=quality();s>=.9?(G.ok(),F.say("Putih sekata!","White all over!",1)):(G.bad(),F.say(fish.some(x=>x.cure>1.5)?"Terlebih gaul":"Ada yang masih mentah",fish.some(x=>x.cure>1.5)?"Mixed too long":"Some is still raw",0));
+   F.hint("Gaul sampai ikan jadi <b>putih</b>.","Mix until the fish turns <b>white</b>.","Asam limau tukar ikan daripada jernih jadi putih. Gaul semua bahagian.","The lime turns the fish from clear to white. Mix every part.");doneBtn=F.btn("Gaul dulu","Keep mixing",()=>next(),"putih");doneBtn.disabled=true;requestAnimationFrame(Kl)}});
+ function next(){if(phase!=="mix"||doneBtn.disabled)return;const s=quality();s>=.9?(G.ok(),F.say("Putih sekata!","White all over!",1)):(G.bad(),F.say(fish.some(x=>x.cure>1.5)?"Terlebih gaul":"Ada yang masih mentah",fish.some(x=>x.cure>1.5)?"Mixed too long":"Some is still raw",0));
   phase="taste";doneBtn.remove();spoon.setAttribute("opacity",0);F.hint("Pelanggan: “<b>"+want[1]+"</b>”","Customer: “<b>"+want[2]+"</b>”");
   F.side.innerHTML="";wants.slice().sort(()=>Math.random()-.5).forEach(w0=>{const b=F.btn(w0[3]+w0[4],w0[3]+w0[5],()=>{if(w0!==want){bad++;G.bad();b.classList.add("wrong");return}
     G.ok();mixed=w0[0];F.$(".mix").innerHTML=Array.from({length:16},(_,k)=>'<circle cx="'+(56+(k*37)%150)+'" cy="'+(62+(k*23)%56)+'" r="3.6" fill="'+{cili:"#d5321f",halia:"#e9c44f",bawang:"#a3487a"}[w0[0]]+'"/>').join("");ctx.fx.p(1);F.end(s-.15*bad,520)},"dark akPick")});requestAnimationFrame(Kl)}
  arcGrab(F.svg,{down(pt){phase==="mix"&&spoon.setAttribute("transform","translate("+pt.x+" "+pt.y+")")},move(pt,was){if(phase!=="mix")return;const d=Math.hypot(pt.x-was.x,pt.y-was.y);stir(pt,d,pt.x-was.x,pt.y-was.y)}});
  function stir(pt,d,dx,dy){d=Math.min(d,26);last=F.t;spoon.setAttribute("transform","translate("+arcCl(pt.x,30,230).toFixed(0)+" "+arcCl(pt.y,40,135).toFixed(0)+")");
   for(const x of fish){const r=Math.hypot(x.x-pt.x,(x.y-pt.y)*1.3);if(r>44)continue;const k=1-r/60;x.cure+=d*k*.0062;x.x=arcCl(x.x+dx*.3*k,52,208);x.y=arcCl(x.y+dy*.3*k,58,120);x.turn+=dx*.5*k}
-  const f=Math.floor(F.t*24);if(f!==frame){frame=f;paint();ctx.fx.p(arcMean(fish.map(x=>arcCl(x.cure))))}}
+  const f=Math.floor(F.t*24);if(f!==frame){frame=f;paint();sedia();ctx.fx.p(arcMean(fish.map(x=>arcCl(x.cure))))}}
  let keyA=0;
- return{update(dt){A.tick(dt);F.tick(dt,()=>phase==="lime"?.1:phase==="mix"?quality()*.8:quality()*.85)},
+ // The fish has to be nearly white before it can be called done, so nobody serves it raw by tapping the button straight away.
+ function sedia(){if(!doneBtn.disabled||fish.filter(x=>x.cure>=.85).length<fish.length*.8)return;doneBtn.disabled=false;doneBtn.classList.add("gold");doneBtn.textContent=arcText("Dah putih","All white");G.ok()}
+ return{update(dt){A.tick(dt);F.tick(dt,()=>phase==="lime"?.1:phase==="mix"?Math.max(.15,quality()*.8):quality()*.85)},
   key(ev,on){if(!on)return;if(phase==="lime"&&arcGo(ev)&&!ev.repeat)limeBtn.dispatchEvent(new PointerEvent("pointerdown"));else if(phase==="mix"){if(ev.key.startsWith("Arrow")){keyA+=.7;stir({x:130+62*Math.cos(keyA),y:88+30*Math.sin(keyA)},24,-20*Math.sin(keyA),14*Math.cos(keyA))}else if(arcGo(ev)&&!ev.repeat)next()}else if(/^[1-3]$/.test(ev.key))F.side.querySelectorAll("button")[+ev.key-1]?.dispatchEvent(new PointerEvent("pointerdown"))},
   peek:()=>({phase,fish,want:want[0],labels:want,art:A.on})};
 };
@@ -4335,27 +4339,27 @@ ad.tumbuk=(root,ctx,done)=>{
 ad.chop=(root,ctx,done)=>{
  const fd=ctx.food,knife=!!ctx.eq.knife,n0=knife?6:7,herb={garlic:"#f3e8d0",onion:"#b65a80",chili:"#c8321f"}[ctx.step.f]||fd.color||"#8bb457";let gap=(t(.52,.6)-.07*ctx.diff)*arcMula("chop",1.2);const LAMBAT=.05;
  const F=arcFrame(root,ctx,done,{view:'<svg class="akS" viewBox="0 0 260 150"><g class="old"><rect x="10" y="84" width="240" height="56" rx="12" fill="#cf9a57"/><path d="M22 100h216M30 120h200" stroke="#b98345" stroke-width="2"/><g class="cuts"></g><svg class="whole" x="70" y="10" width="112" height="112" viewBox="0 0 112 112">'+arcIco(fd.e,0,0,112)+'</svg><g class="kn"><path d="M-6 -70h13l-3 70q-3 5-6 0z" fill="#e4eaec" stroke="#7f8b8f" stroke-width="2"/><rect x="-7" y="-104" width="15" height="38" rx="6" fill="#4a3326"/></g></g></svg><div class="akBeat"><i></i><b></b></div>'});
- const kn=F.$(".kn"),cuts=F.$(".cuts"),whole=F.$(".whole"),dot=F.$(".akBeat i"),beat=F.$(".akBeat");let clock=-2.4*gap,next=0,cut=0,down=0,scores=[],used=-1,ticked=-4,wild=0,lastTap=-9;
+ const kn=F.$(".kn"),cuts=F.$(".cuts"),whole=F.$(".whole"),dot=F.$(".akBeat i"),beat=F.$(".akBeat");const luas=Math.min(.24,.4*gap);
+ let clock=0,masa=0,mula=false,cut=0,down=0,scores=[],used=-1,ticked=0,lastTap=-9;
  const x0=70,wide=112,step=wide/n0;let lift=1;const A=arcChopScene(F,ctx.step.f,()=>({gone:Math.min(1,cut/n0)*wide,kx:x0+Math.min(n0,cut+1)*step,h:lift,part:Math.min(1,cut/n0)}));
- F.hint("Tap bila pisau <b>cecah papan</b>.","Tap as the knife <b>hits the board</b>.","Ikut rentak bunyi. Tap terlalu awal atau lambat tak kira.","Follow the beat. Too early or too late does not count.");
- // Beats sit at 0, gap, 2 gap... The two before that are only ticks, to get the rhythm.
- function tap(){if(F.over)return;const at=clock-LAMBAT,k=Math.round(at/gap),off=Math.abs(at-k*gap);
-  if(clock<-gap/2)return G.tap();
-  if(clock-lastTap<.15)return;lastTap=clock;
+ F.hint("Tap bila pisau <b>cecah papan</b>.","Tap as the knife <b>hits the board</b>.","Rentak bermula dengan tap pertama kamu. Ikut ayunan pisau.","The beat starts with your first tap. Follow the swing of the knife.");
+ // The knife swings freely until the first tap. That tap is the first cut and starts the beat, and every good cut sets the beat again,
+ // so a small slip never builds up. A beat that goes by costs nothing; the next one is as good.
+ function tap(){if(F.over)return;if(!mula){mula=true;clock=LAMBAT;ticked=0}
+  const at=clock-LAMBAT,k=Math.round(at/gap),off=Math.abs(at-k*gap);
+  if(masa-lastTap<.15)return;lastTap=masa;
   down=.12;K();ctx.fx.hit();
-  if(k===used||off>.2){wild++;scores.push(0);F.say("Tak ikut rentak","Off the beat",0);G.bad();return end()}
-  used=k;const s=off<.11?1:off<.16?.75:.4,wdt=s===1?step*.7:step*(s>.5?.95:1.25);scores.push(s);cut++;
+  if(k===used||off>luas){scores.push(0);F.say("Tak ikut rentak","Off the beat",0);G.bad();return end()}
+  used=k;clock=k*gap+LAMBAT;const s=off<.16?1:off<.2?.75:.4,wdt=s===1?step*.7:step*(s>.5?.95:1.25);scores.push(s);cut++;
   cuts.insertAdjacentHTML("beforeend",'<rect x="'+(x0-34+cut*step*.95).toFixed(1)+'" y="'+(90+cut%3*7)+'" width="'+wdt.toFixed(1)+'" height="20" rx="3" fill="'+herb+'" stroke="#0004"/>');
   const gone=cut*step;arcSet(whole,cut<n0?{x:x0+gone,width:wide-gone,viewBox:gone+" 0 "+(wide-gone)+" 112"}:{opacity:0});ctx.fx.p(cut/n0);end()}
  function end(){if(cut>=n0||scores.length>=n0+6)F.end(arcMean(scores),260)}
  F.btn("Cincang!","Chop!",tap);i(F.svg,"pointerdown",tap);
- return{update(dt){A.tick(dt);if(F.over)return;F.t+=dt;clock+=dt;down=Math.max(0,down-dt);
-   const k=Math.floor(clock/gap+.0001);if(k>ticked){ticked=k;if(k<=0||k%2===0)q(k<0?900:620,.035,"square",.022)}
-   // A beat that goes by without a cut counts against the cook.
-   const passed=Math.floor((clock-LAMBAT-.2)/gap);if(passed>=0&&passed>next-1){for(let j=next;j<=passed;j++)if(used<j&&!scores.missed?.includes(j)){scores.push(.1);(scores.missed=scores.missed||[]).push(j)}next=passed+1;if(cut===n0>>1&&!F.fast){F.fast=true}end()}
+ return{update(dt){A.tick(dt);if(F.over)return;F.t+=dt;masa+=dt;clock+=dt;if(masa>20)return F.end(scores.reduce((a,b)=>a+b,0)/Math.max(n0,scores.length));down=Math.max(0,down-dt);
+   const k=Math.floor(clock/gap+.0001);if(k>ticked){ticked=k;if(!mula||k%2===0)q(mula?620:900,.035,"square",.022)}
    const ph=((clock/gap)%1+1)%1,h=Math.sin(ph*Math.PI);lift=down>0?0:h;kn.setAttribute("transform","translate("+(x0+(cut+1)*step).toFixed(0)+" "+(122-(down>0?0:46*h)).toFixed(1)+")");
-   dot.style.transform="scale("+(.35+.65*Math.abs(1-2*ph)).toFixed(2)+")";const at=clock-LAMBAT;beat.classList.toggle("on",clock>-gap/2&&Math.abs(at-Math.round(at/gap)*gap)<.11)},
-  key(ev,on){on&&!ev.repeat&&arcGo(ev)&&tap()},peek:()=>({clock,gap,cut,n0,art:A.on})};
+   dot.style.transform="scale("+(.35+.65*Math.abs(1-2*ph)).toFixed(2)+")";const at=clock-LAMBAT;beat.classList.toggle("on",Math.abs(at-Math.round(at/gap)*gap)<.16)},
+  key(ev,on){on&&!ev.repeat&&arcGo(ev)&&tap()},peek:()=>({clock,gap,cut,n0,mula,art:A.on})};
 };
 /* Nasi kerabu: the herbs are chopped like everything else, then the plate is finished. */
 ad.kerabu=(root,ctx,done)=>{
@@ -4591,13 +4595,15 @@ ad.bungkus=(root,ctx,done)=>{
  const salah=()=>need.filter(k=>!bag.has(k)).length+[...bag].filter(k=>!need.includes(k)).length;
  root.innerHTML='<div class="arcCook akPack"><p class="mg-hint">'+'</p><div class="pkrow"><div class="slip" style="--pc:'+colour+'"><b>'+shop.n+'</b><span class="code">'+code+"</span><span>1× "+(dish.n?yi(dish.n):"Order")+"</span>"+need.map(k=>'<span class="w" data-w="'+k+'">'+word(kit.find(x=>x[0]===k))+"</span>").join("")+'</div><div class="bagw"><div class="bag" style="--pc:'+colour+'"><span class="bl">'+shop.code+'</span><div class="bin closed"></div><span class="stk" hidden></span></div></div></div><div class="pkact"><div class="addons akKit">'+kit.map(x=>'<button type="button" data-k="'+x[0]+'"><b>'+x[1]+"</b>"+word(x)+"</button>").join("")+'</div></div><div class="timer"><i></i></div></div>';
  const $=s=>root.querySelector(s),bin=$(".bin"),act=$(".pkact"),clock=$(".timer i"),stk=$(".stk");
- function draw(){bin.innerHTML='<span class="box">'+(dish.drink?__I.cawan:__I.bekas)+"</span>"+[...bag].map(k=>'<span class="it">'+kit.find(x=>x[0]===k)[1]+"</span>").join("");root.querySelectorAll(".akKit button").forEach(b=>{const on=bag.has(b.dataset.k);b.classList.toggle("done",on);b.setAttribute("aria-pressed",on)});
+ function draw(){bin.innerHTML='<span class="box">'+(dish.drink?__I.cawan:__I.bekas)+"</span>"+[...bag].map(k=>'<span class="it">'+kit.find(x=>x[0]===k)[1]+"</span>").join("");root.querySelectorAll(".akKit button").forEach(b=>{const k=b.dataset.k,on=bag.has(k),betul=need.includes(k);b.classList.toggle("done",on&&betul);b.classList.toggle("lebih",on&&!betul);b.setAttribute("aria-pressed",on)});
   root.querySelectorAll(".slip [data-w]").forEach(w=>w.classList.toggle("ok",bag.has(w.dataset.w)));
-  if(phase==="check")$(".mg-hint").innerHTML='<b class="langkah">1/2</b> '+(need.some(k=>!bag.has(k))?arcText("Beg ini <b>kurang</b> barang. Tap ikut slip.","Something is <b>missing</b>. Follow the slip."):arcText("Beg ini <b>lebih</b> barang. Tap untuk keluarkan.","Something is <b>extra</b>. Tap to take it out."))}
+  if(phase==="check")$(".mg-hint").innerHTML='<b class="langkah">1/2</b> '+(need.some(k=>!bag.has(k))?arcText("Beg ini <b>kurang</b> barang. Tap ikut slip.","Something is <b>missing</b>. Follow the slip."):arcText("Beg ini <b>lebih</b> barang. Tap yang <b>merah</b>.","Something is <b>extra</b>. Tap the <b>red</b> one."))}
  draw();
- // A tap that would make the bag wrong is refused, so the bag only ever gets closer to the slip.
+ // A tap that would make the bag wrong is refused, so the bag only ever gets closer to the slip. Tapping something that is
+ // already right costs nothing: people tick off the slip from top to bottom. Only a wrong item counts as a mistake.
  root.querySelectorAll(".akKit button").forEach(b=>i(b,"pointerdown",()=>{if(phase!=="check")return;usik=true;const k=b.dataset.k,ada=bag.has(k);
-  if(ada===need.includes(k)){silap++;G.bad();b.classList.remove("no");b.offsetWidth;b.classList.add("no");Ul(ada?arcText("Yang ini betul","That one is right"):arcText("Tak ada dalam slip","Not on the slip"),"var(--red)");return}
+  if(ada&&need.includes(k)){G.tap();Ul(arcText("Dah ada","Already in"),"var(--good)");return}
+  if(!ada&&!need.includes(k)){silap++;G.bad();b.classList.remove("no");b.offsetWidth;b.classList.add("no");Ul(arcText("Tak ada dalam slip","Not on the slip"),"var(--red)");return}
   ada?bag.delete(k):bag.add(k);ctx.fx.hit(1);if(!salah())phase="tutup";draw();if(phase!=="tutup")return G.tap();
   score1=Math.max(0,1-.2*silap);G.ok();Ul(arcText("Cukup semua!","All there!"),"var(--good)");ctx.fx.hit(0);setTimeout(nombor,480)}));
  function nombor(){if(phase!=="tutup"||!root.isConnected)return;phase="label";$(".mg-hint").innerHTML='<b class="langkah">2/2</b> '+arcText("Tap nombor <b>"+code+"</b>, sama macam di slip.","Tap number <b>"+code+"</b>, same as the slip.");$(".slip")?.classList.add("cari");
@@ -5805,7 +5811,7 @@ const arcJariIkut={
  wok:[['.addbtns button[data-k="0"]',"tap"],["#go","tahan"]],rebus:[['.addbtns button[data-k="0"]',"tap"],["#l","tap"],["#r","tap"]],
  cut:[["#go","tap"]],salut:[[".akView","pusing"]],celur:[[".akSide .btn","tahan"]],tuang:[[".akSide .btn","tahan"]],balut:[[".akView","pusing"]],
  kisar:[["#l","tap"],["#r","tap"]],sos:[["#go","tahan"]],ketuk:[[".mspot.lit","tap"]],toss:[["#go","tap"]],blend:[[".akSide .btn","tap"]],hiaskek:[["#go","tap"]],yeesang:[[".akView","tap",.5,.38]],kapit:[[".akView","tahan",.3,.56]],
- murukku:[[".akView","pusing"]],thosai:[["#cv","pusing"]],lipat:[["#go","tap"]],rendang:[[".akView","pusing"]],onde:[[".arcTrace","pusing"]],apam:[[".akSide .btn:not([hidden])","tahan"],[".akView.tabur","pusing"]],hinava:[[".akSide .btn","tap"]]};
+ murukku:[[".akView","pusing"]],thosai:[["#cv","pusing"]],lipat:[["#go","tap"]],rendang:[[".akView","pusing"]],onde:[[".arcTrace","pusing"]],apam:[[".akSide .btn:not([hidden])","tahan"],[".akView.tabur","pusing"]],hinava:[[".akSide .btn:not(.putih)","tap"],[".akSide .btn:not(.putih)","tap"],[".akSide .btn:not(.putih)","tap"],[".akView","pusing"]]};
 let arcJariKerja=null;
 // an older browser does not know :has(); it goes without that one finger
 const arcCari=s=>{try{return Bi.querySelectorAll(s)}catch(e){return[]}};
